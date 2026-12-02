@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Уборка квартир в Тюмени — Свежо</title>
+<meta name="description" content="Поддерживающая, генеральная и уборка после ремонта в Тюмени. Посчитайте цену своей квартиры на сайте, оплата после уборки.">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 24">
+    <path d="M14 2c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z" fill="#bfe3cf"/>
+    <path d="M29 11c.5 2.4 1.3 3.2 3.7 3.7-2.4.5-3.2 1.3-3.7 3.7-.5-2.4-1.3-3.2-3.7-3.7 2.4-.5 3.2-1.3 3.7-3.7z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Свежо, на главную">
+    <svg class="brand-mark"><use href="#mark"/></svg>
+    <span class="brand-name">Свежо</span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#calc">Расчёт</a>
+    <a href="#inc">Что входит</a>
+    <a href="#works">Работы</a>
+    <a href="#reviews">Отзывы</a>
+  </nav>
+  <a class="top-phone" href="tel:+79000000000">+7 900 000-00-00</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <img class="hero-img" src="img/hero.jpg" alt="Светлая гостиная после уборки" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="hero-body">
+    <h1>Уборка квартир<br>в Тюмени</h1>
+    <p class="hero-lead">Убираем с 2019 года. Приезжаем со своей химией и техникой, оплата после того, как вы проверили работу. Цену своей квартиры посчитаете прямо здесь.</p>
+    <p class="hero2-price"><b>от 70&nbsp;₽</b> за м², генеральная — 140&nbsp;₽</p>
+    <div class="hero-actions">
+      <a class="btn btn-lamp" href="#calc">Посчитать уборку</a>
+      <a class="btn btn-ghost" href="#lead">Записаться</a>
+    </div>
+    <a class="hero-rating" href="#reviews"><b>4,9</b> на Яндекс Картах, 186 отзывов</a>
+  </div>
+</section>
+
+<section class="calc cc" id="calc" aria-labelledby="calc-title">
+  <div class="wrap">
+    <div class="calc-head">
+      <h2 id="calc-title">Посчитайте свою уборку</h2>
+      <p>Выберите тип уборки и площадь квартиры, добавьте то, что нужно сверх. Цена и то, сколько человек приедет, считаются сразу.</p>
+    </div>
+
+    <div class="cc-grid">
+      <div class="cc-form">
+        <fieldset class="cc-block">
+          <legend>Тип уборки</legend>
+          <div class="cc-types" id="types"></div>
+        </fieldset>
+
+        <fieldset class="cc-block">
+          <legend>Площадь квартиры</legend>
+          <div class="cc-area">
+            <input type="range" id="area" min="15" max="200" step="1" aria-label="Площадь, м²">
+            <label class="cc-area-num"><input type="number" id="areaNum" min="15" max="300" inputmode="numeric" aria-label="Площадь в м²"> м²</label>
+          </div>
+          <div class="cc-presets">
+            <button type="button" data-area="36">Однушка ~36 м²</button>
+            <button type="button" data-area="54">Двушка ~54 м²</button>
+            <button type="button" data-area="75">Трёшка ~75 м²</button>
+            <button type="button" data-area="120">Дом ~120 м²</button>
+          </div>
+        </fieldset>
+
+        <div class="cc-block cc-row">
+          <span class="cc-extra-name">Санузлы<small>первый входит в цену, каждый следующий +900 ₽</small></span>
+          <div class="stepper-ctl" id="baths"><button type="button" data-d="-1" aria-label="Меньше санузлов">−</button><output></output><button type="button" data-d="1" aria-label="Больше санузлов">+</button></div>
+        </div>
+
+        <fieldset class="cc-block">
+          <legend>Дополнительно</legend>
+          <div class="cc-extras" id="extras"></div>
+        </fieldset>
+      </div>
+
+      <aside class="total cc-total" aria-live="polite">
+        <ul class="total-lines" id="totalLines"></ul>
+        <div class="total-sum"><span>Итого</span><strong id="totalSum"></strong></div>
+        <p class="cc-crew" id="crew"></p>
+        <p class="total-note" id="totalNote"></p>
+        <a class="btn btn-lamp btn-wide" href="#lead" id="sendCalc">Записаться на эту уборку</a>
+      </aside>
+    </div>
+
+    <div class="inc" id="inc">
+      <h3 id="incTitle"></h3>
+      <div class="inc-cols" id="incCols"></div>
+      <p class="inc-hint" id="incHint"></p>
+    </div>
+  </div>
+</section>
+
+<section class="master" aria-labelledby="master-title">
+  <div class="wrap master-grid">
+    <img class="master-photo" src="img/master.jpg" alt="Ольга Миронова, основательница «Свежо»" loading="lazy">
+    <div class="master-text">
+      <h2 id="master-title">Кто отвечает за уборку</h2>
+      <p>Меня зовут Ольга Миронова. В 2019-м начинала с того, что убирала квартиры сама, сейчас в команде девять человек. На первую уборку к новым клиентам часто приезжаю вместе с девочками, чтобы самой понять, как вам нравится.</p>
+      <p>Всех клинеров обучаю сама и беру только после испытательного срока. Если что-то сделано не так, напишите мне напрямую: приедем и переделаем бесплатно в течение суток.</p>
+      <ul class="master-facts">
+        <li>Своя профессиональная химия, безопасная для детей и животных</li>
+        <li>Договор, чек и ответственность за имущество</li>
+        <li>Фото «до» и «после» присылаем в WhatsApp, если вас нет дома</li>
+      </ul>
+      <p class="master-sign">Ольга, <a href="tel:+79000000000">+7 900 000-00-00</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="canvas" aria-labelledby="extra-title">
+  <div class="wrap">
+    <div class="extra" style="margin-top:0;border-top:0;padding-top:0">
+      <h3 id="extra-title">Что в цену не входит</h3>
+      <ul>
+        <li><b>Окна снаружи выше третьего этажа</b>без балкона нужен промышленный альпинист, считаем отдельно.</li>
+        <li><b>Вывоз крупного мусора</b>после ремонта выносим до контейнера, вывоз — через партнёров.</li>
+        <li><b>Стирка штор и химчистка ковров</b>забираем и привозим, цена зависит от размера.</li>
+        <li><b>Окна при морозе ниже −10</b>снаружи не моем: вода замерзает на стекле. Только изнутри.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="works" aria-labelledby="works-title">
+  <div class="wrap">
+    <h2 id="works-title">Как это выглядит</h2>
+    <div class="works-grid">
+      <figure class="work work-tall"><img src="img/work-room.jpg" alt="Светлая спальня после генеральной уборки" loading="lazy">
+        <figcaption><b>Генеральная, двушка в Восточном</b><span>54 м², два клинера, 5 часов</span><em>8 460 ₽</em></figcaption></figure>
+      <figure class="work"><img src="img/work-kitchen.jpg" alt="Кухня после уборки" loading="lazy">
+        <figcaption><b>Кухня после ремонта</b><span>строительная пыль, шкафы внутри</span><em>5 900 ₽</em></figcaption></figure>
+      <figure class="work"><img src="img/work-window.jpg" alt="Мытьё окна" loading="lazy">
+        <figcaption><b>Окна в трёшке на Мельникайте</b><span>5 окон и балкон</span><em>4 200 ₽</em></figcaption></figure>
+      <figure class="work"><img src="img/work-bath.jpg" alt="Санузел после уборки" loading="lazy">
+        <figcaption><b>Санузел в новостройке</b><span>налёт, затирка, зеркала, в составе генеральной</span></figcaption></figure>
+      <figure class="work work-tall"><img src="img/work-floor.jpg" alt="Клинер моет пол в гостиной" loading="lazy">
+        <figcaption><b>Поддерживающая раз в две недели</b><span>однушка 38 м², постоянный клиент</span><em>2 400 ₽</em></figcaption></figure>
+      <figure class="work work-wide"><img src="img/work-sofa.jpg" alt="Химчистка дивана" loading="lazy">
+        <figcaption><b>Химчистка дивана</b><span>угловой, пятна от кофе и шерсть кота</span><em>2 500 ₽</em></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="day" aria-labelledby="day-title">
+  <div class="wrap day-grid">
+    <div class="day-head">
+      <h2 id="day-title">Как проходит генеральная уборка</h2>
+      <p class="section-lead">На примере двушки 54 м². Приезжают двое, к середине дня квартира готова.</p>
+      <img class="day-photo" src="img/install.jpg" alt="Клинер с инвентарём поднимается по лестнице" loading="lazy">
+    </div>
+    <ol class="day-list">
+      <li><time>10:00</time><p>Приезжаем со своей химией, пылесосом и стремянкой. Спрашиваем, на что обратить внимание и что лучше не трогать.</p></li>
+      <li><time>10:15</time><p>Начинаем с кухни: обезжириваем фартук и вытяжку, моем фасады, технику снаружи.</p></li>
+      <li><time>12:00</time><p>Санузел: налёт на плитке и швах, сантехника, зеркала, полотенцесушитель.</p></li>
+      <li><time>13:00</time><p>Комнаты сверху вниз: люстры, шкафы, подоконники, радиаторы, двери, плинтусы.</p></li>
+      <li><time>14:30</time><p>Пылесосим и моем полы, двигаем лёгкую мебель, выносим мусор.</p></li>
+      <li><time>15:00</time><p>Проходим с вами по чек-листу. Если всё нравится — оплата картой, переводом или наличными.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="reviews-head">
+      <h2 id="reviews-title">Отзывы с Яндекс Карт</h2>
+      <a class="reviews-all" href="#">Все 186 отзывов</a>
+    </div>
+    <div class="reviews-list">
+      <article class="review">
+        <header><b>Екатерина Л.</b><span class="stars" aria-label="5 из 5">★★★★★</span><time>18 ноября</time></header>
+        <p>Заказывали генеральную перед приездом родителей. Девочки приехали вдвоём, за пять часов отмыли то, до чего у меня руки не доходили год, особенно швы в ванной. Цена совпала с калькулятором до рубля.</p>
+      </article>
+      <article class="review">
+        <header><b>Андрей</b><span class="stars" aria-label="5 из 5">★★★★★</span><time>2 ноября</time></header>
+        <p>Уборка после ремонта в новостройке. Строительная пыль была везде, даже в розетках. Убрали за день, окна тоже помыли. Меня не было, прислали фото до и после, ключи оставили у соседки, как договаривались.</p>
+      </article>
+      <article class="review">
+        <header><b>Светлана М.</b><span class="stars" aria-label="5 из 5">★★★★★</span><time>27 октября</time></header>
+        <p>Пользуемся поддерживающей уборкой каждые две недели уже полгода. Приезжает всегда Наташа, знает, где что лежит. У нас кот, химия без резкого запаха.</p>
+        <div class="reply"><b>Ответ владельца</b><p>Светлана, спасибо! Передам Наташе, ей очень приятно. Ольга</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap wrap-narrow">
+    <h2 id="faq-title">Что спрашивают перед уборкой</h2>
+    <details><summary>Нужно ли быть дома?</summary><p>Не обязательно. Можно оставить ключи у консьержа или соседей. Мы работаем по договору и присылаем фото «до» и «после» в WhatsApp.</p></details>
+    <details><summary>Чья химия и техника?</summary><p>Наша. Профессиональные средства, безопасные для детей и животных, пылесос, пароочиститель, стремянка. От вас ничего не нужно.</p></details>
+    <details><summary>Что если что-то разобьют или испортят?</summary><p>Возместим. Ответственность за имущество прописана в договоре. За всё время такое было дважды, оба раза решили в тот же день.</p></details>
+    <details><summary>Сколько человек приедет?</summary><p>Зависит от площади и типа уборки. Калькулятор выше считает это сам: обычно для двушки на генеральную приезжают двое.</p></details>
+    <details><summary>Можно убирать регулярно?</summary><p>Да. При поддерживающей уборке раз в неделю или в две — скидка 10%, и приезжает один и тот же человек.</p></details>
+    <details><summary>Как оплатить?</summary><p>После уборки, когда вы всё проверили: картой, переводом или наличными. Чек присылаем на телефон.</p></details>
+  </div>
+</section>
+
+<section class="lead" id="lead" aria-labelledby="lead-title">
+  <div class="wrap lead-grid">
+    <div class="lead-text">
+      <h2 id="lead-title">Записаться на уборку</h2>
+      <p>Оставьте телефон и удобную дату, Ольга перезвонит и подтвердит время. С 8 до 21 без выходных.</p>
+      <dl class="contacts">
+        <div><dt>Телефон</dt><dd><a href="tel:+79000000000">+7 900 000-00-00</a></dd></div>
+        <div><dt>Написать</dt><dd><a href="https://wa.me/79000000000">WhatsApp</a> или <a href="https://t.me/">Telegram</a></dd></div>
+        <div><dt>Работаем</dt><dd>Тюмень и пригород до 20 км</dd></div>
+      </dl>
+    </div>
+
+    <form class="form" id="leadForm" novalidate>
+      <div class="calc-card" id="calcCard" hidden>
+        <span>Ваш расчёт</span>
+        <b id="calcCardText"></b>
+        <button type="button" class="link" id="calcCardRemove">Убрать</button>
+      </div>
+      <label class="input">Как к вам обращаться
+        <input name="name" autocomplete="name" placeholder="Имя">
+      </label>
+      <label class="input">Телефон
+        <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required>
+        <span class="err" id="phoneErr" role="alert"></span>
+      </label>
+      <label class="input">Когда удобно
+        <input name="date" placeholder="Например, в субботу утром">
+      </label>
+      <label class="input">Район или адрес
+        <input name="address" autocomplete="street-address" placeholder="Можно указать позже">
+      </label>
+      <button class="btn btn-lamp btn-wide" type="submit">Жду звонка</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь на <a href="privacy.html">обработку телефона</a> для обратного звонка.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand" href="#top"><svg class="brand-mark"><use href="#mark"/></svg><span class="brand-name">Свежо</span></a>
+    <span>ИП Миронова Ольга Сергеевна, ИНН 720000000000</span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+79000000000">Позвонить</a>
+  <a class="btn btn-lamp" href="#lead">Записаться</a>
+</div>
+
+<div class="done" id="done" hidden>
+  <div class="done-box" role="dialog" aria-modal="true" aria-labelledby="done-title">
+    <h3 id="done-title">Заявка у Ольги</h3>
+    <p>Она перезвонит и подтвердит время уборки.</p>
+    <div class="tg" aria-label="Так заявка приходит владельцу в Telegram">
+      <div class="tg-head"><span class="tg-ava"><svg><use href="#mark"/></svg></span><b>Заявки Свежо</b><small>бот</small></div>
+      <div class="tg-msg" id="tgMsg"></div>
+      <div class="tg-btns"><span>Позвонила</span><span>Записала</span></div>
+      <p class="tg-cap">Так заявка выглядит у владельца в Telegram</p>
+    </div>
+    <button class="btn btn-lamp btn-wide" type="button" id="doneClose">Хорошо</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
